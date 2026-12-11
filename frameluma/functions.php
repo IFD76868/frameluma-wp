@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FRAMELUMA_VERSION', '0.2.0' );
+define( 'FRAMELUMA_VERSION', '0.3.0' );
 
 add_action(
 	'after_setup_theme',
@@ -68,4 +68,24 @@ add_filter(
 	},
 	20,
 	4
+);
+
+/**
+ * הוספה לעגלה לפי מק״ט: /?fl_add=FL-ONCE-20
+ * כך כפתורי עמוד החבילות לא תלויים במזהה המוצר, שמשתנה בין התקנות.
+ */
+add_action(
+	'template_redirect',
+	function () {
+		if ( empty( $_GET['fl_add'] ) || ! function_exists( 'WC' ) ) {
+			return;
+		}
+		$sku        = sanitize_text_field( wp_unslash( $_GET['fl_add'] ) );
+		$product_id = wc_get_product_id_by_sku( $sku );
+		if ( $product_id && WC()->cart ) {
+			WC()->cart->add_to_cart( $product_id, 1 );
+		}
+		wp_safe_redirect( $product_id ? wc_get_cart_url() : home_url( '/packages/' ) );
+		exit;
+	}
 );

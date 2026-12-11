@@ -3,7 +3,7 @@
  * Title: עמוד · חבילות
  * Slug: frameluma/page-packages
  * Categories: frameluma
- * Description: לעמוד /packages. להחליף PRODUCT_ID_* במזהי המוצרים מ-WooCommerce.
+ * Description: לעמוד /packages. הכפתורים מוסיפים לעגלה לפי מק״ט (FL-ONCE-20 וכו).
  */
 ?>
 <!-- wp:group {"tagName":"section","anchor":"packages-hero","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1280px"}} -->
@@ -42,7 +42,7 @@
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/?add-to-cart=PRODUCT_ID_MONTHLY_20">הוספה לעגלה</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/?fl_add=FL-MONTHLY-20">הוספה לעגלה</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></div>
@@ -64,7 +64,7 @@
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/?add-to-cart=PRODUCT_ID_MONTHLY_50">הוספה לעגלה</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/?fl_add=FL-MONTHLY-50">הוספה לעגלה</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></div>
@@ -100,7 +100,7 @@
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/?add-to-cart=PRODUCT_ID_ONCE_20">הוספה לעגלה</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/?fl_add=FL-ONCE-20">הוספה לעגלה</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></div>
@@ -122,7 +122,7 @@
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/?add-to-cart=PRODUCT_ID_ONCE_50">הוספה לעגלה</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/?fl_add=FL-ONCE-50">הוספה לעגלה</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></div>

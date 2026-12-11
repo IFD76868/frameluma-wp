@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FRAMELUMA_VERSION', '0.1.0' );
+define( 'FRAMELUMA_VERSION', '0.2.0' );
 
 add_action(
 	'after_setup_theme',
@@ -56,4 +56,16 @@ add_action(
 			)
 		);
 	}
+);
+
+/**
+ * WooCommerce מוסיף אוטומטית אייקון חשבון לכותרת. אצלנו יש "כניסה לסטודיו", אז מסירים כפילות.
+ */
+add_filter(
+	'hooked_block_types',
+	function ( $hooked, $position, $anchor, $context ) {
+		return array_values( array_diff( $hooked, array( 'woocommerce/customer-account' ) ) );
+	},
+	20,
+	4
 );

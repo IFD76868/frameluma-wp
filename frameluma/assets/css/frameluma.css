@@ -85,3 +85,11 @@ header.wp-block-template-part:has(.fl-header) { position: sticky; top: 0; z-inde
 .is-style-fl-dark .wp-block-quote cite { color: #bdbdbd; }
 /* מונה הסליידר: ספרות משמאל לימין גם בעמוד RTL */
 .fl-slider .fl-counter { direction: ltr; unicode-bidi: isolate; }
+
+/* ניווט בעמודי המדיניות: העמוד הנוכחי מסומן בצהוב */
+.fl-legal-nav a { font-weight: 400; border-inline-start: 3px solid transparent; padding-inline-start: 12px; display: block; }
+.fl-legal-nav a[aria-current="page"] { font-weight: 700; border-inline-start-color: var(--wp--preset--color--action); }
+
+/* פוטר תמיד בתחתית גם בעמוד קצר */
+.wp-site-blocks { min-height: 100vh; display: flex; flex-direction: column; }
+.wp-site-blocks > main { flex: 1 0 auto; }

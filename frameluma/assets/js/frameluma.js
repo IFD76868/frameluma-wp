@@ -36,3 +36,12 @@
 		render(0);
 	});
 })();
+
+/* סימון העמוד הנוכחי בניווט המדיניות */
+(function () {
+	var here = location.pathname.replace(/\/+$/, '/');
+	document.querySelectorAll('.fl-legal-nav a').forEach(function (a) {
+		var path = new URL(a.href, location.href).pathname.replace(/\/+$/, '/');
+		if (path === here) a.setAttribute('aria-current', 'page');
+	});
+})();

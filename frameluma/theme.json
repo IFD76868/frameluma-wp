@@ -10,24 +10,80 @@
       "gradients": [],
       "custom": false,
       "palette": [
-        { "slug": "ink", "name": "שחור", "color": "#1a1a1a" },
-        { "slug": "paper", "name": "לבן", "color": "#ffffff" },
-        { "slug": "action", "name": "צהוב פעולה", "color": "#fec603" },
-        { "slug": "muted", "name": "טקסט משני", "color": "#6b6b6b" },
-        { "slug": "line", "name": "קו", "color": "#e5e5e5" },
-        { "slug": "surface", "name": "רקע אפור", "color": "#f2f2f2" }
+        {
+          "slug": "ink",
+          "name": "שחור",
+          "color": "#1a1a1a"
+        },
+        {
+          "slug": "paper",
+          "name": "לבן",
+          "color": "#ffffff"
+        },
+        {
+          "slug": "action",
+          "name": "צהוב פעולה",
+          "color": "#fec603"
+        },
+        {
+          "slug": "muted",
+          "name": "טקסט משני",
+          "color": "#6b6b6b"
+        },
+        {
+          "slug": "line",
+          "name": "קו",
+          "color": "#e5e5e5"
+        },
+        {
+          "slug": "surface",
+          "name": "רקע אפור",
+          "color": "#f2f2f2"
+        }
       ]
     },
-    "layout": { "contentSize": "980px", "wideSize": "1280px" },
+    "layout": {
+      "contentSize": "980px",
+      "wideSize": "1280px"
+    },
     "spacing": {
-      "units": ["px", "rem", "%", "vw"],
+      "units": [
+        "px",
+        "rem",
+        "%",
+        "vw"
+      ],
       "spacingSizes": [
-        { "slug": "20", "name": "XS", "size": "8px" },
-        { "slug": "30", "name": "S", "size": "16px" },
-        { "slug": "40", "name": "M", "size": "24px" },
-        { "slug": "50", "name": "L", "size": "40px" },
-        { "slug": "60", "name": "XL", "size": "clamp(48px, 7vw, 96px)" },
-        { "slug": "70", "name": "XXL", "size": "clamp(64px, 10vw, 140px)" }
+        {
+          "slug": "20",
+          "name": "XS",
+          "size": "8px"
+        },
+        {
+          "slug": "30",
+          "name": "S",
+          "size": "16px"
+        },
+        {
+          "slug": "40",
+          "name": "M",
+          "size": "24px"
+        },
+        {
+          "slug": "50",
+          "name": "L",
+          "size": "40px"
+        },
+        {
+          "slug": "60",
+          "name": "XL",
+          "size": "clamp(48px, 7vw, 96px)"
+        },
+        {
+          "slug": "70",
+          "name": "XXL",
+          "size": "clamp(64px, 10vw, 140px)"
+        }
       ]
     },
     "typography": {
@@ -39,59 +95,246 @@
           "name": "Heebo",
           "fontFamily": "Heebo, 'Arial Hebrew', Arial, sans-serif",
           "fontFace": [
-            { "fontFamily": "Heebo", "fontWeight": "400", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/heebo-hebrew-400-normal.woff2", "file:./assets/fonts/heebo-latin-400-normal.woff2"] },
-            { "fontFamily": "Heebo", "fontWeight": "700", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/heebo-hebrew-700-normal.woff2", "file:./assets/fonts/heebo-latin-700-normal.woff2"] },
-            { "fontFamily": "Heebo", "fontWeight": "900", "fontStyle": "normal", "fontDisplay": "swap", "src": ["file:./assets/fonts/heebo-hebrew-900-normal.woff2", "file:./assets/fonts/heebo-latin-900-normal.woff2"] }
+            {
+              "fontFamily": "Heebo",
+              "fontWeight": "400",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/heebo-hebrew-400-normal.woff2",
+                "file:./assets/fonts/heebo-latin-400-normal.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Heebo",
+              "fontWeight": "700",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/heebo-hebrew-700-normal.woff2",
+                "file:./assets/fonts/heebo-latin-700-normal.woff2"
+              ]
+            },
+            {
+              "fontFamily": "Heebo",
+              "fontWeight": "900",
+              "fontStyle": "normal",
+              "fontDisplay": "swap",
+              "src": [
+                "file:./assets/fonts/heebo-hebrew-900-normal.woff2",
+                "file:./assets/fonts/heebo-latin-900-normal.woff2"
+              ]
+            }
           ]
         }
       ],
       "fontSizes": [
-        { "slug": "small", "name": "קטן", "size": "14px", "fluid": false },
-        { "slug": "medium", "name": "רגיל", "size": "17px", "fluid": false },
-        { "slug": "large", "name": "גדול", "size": "20px", "fluid": { "min": "18px", "max": "20px" } },
-        { "slug": "x-large", "name": "כותרת משנה", "size": "28px", "fluid": { "min": "22px", "max": "28px" } },
-        { "slug": "xx-large", "name": "כותרת עמוד", "size": "48px", "fluid": { "min": "32px", "max": "48px" } },
-        { "slug": "huge", "name": "כותרת ראשית", "size": "72px", "fluid": { "min": "40px", "max": "72px" } }
+        {
+          "slug": "small",
+          "name": "קטן",
+          "size": "14px",
+          "fluid": false
+        },
+        {
+          "slug": "medium",
+          "name": "רגיל",
+          "size": "17px",
+          "fluid": false
+        },
+        {
+          "slug": "large",
+          "name": "גדול",
+          "size": "20px",
+          "fluid": {
+            "min": "18px",
+            "max": "20px"
+          }
+        },
+        {
+          "slug": "x-large",
+          "name": "כותרת משנה",
+          "size": "28px",
+          "fluid": {
+            "min": "22px",
+            "max": "28px"
+          }
+        },
+        {
+          "slug": "xx-large",
+          "name": "כותרת עמוד",
+          "size": "48px",
+          "fluid": {
+            "min": "32px",
+            "max": "48px"
+          }
+        },
+        {
+          "slug": "huge",
+          "name": "כותרת ראשית",
+          "size": "72px",
+          "fluid": {
+            "min": "40px",
+            "max": "72px"
+          }
+        }
       ]
     }
   },
   "styles": {
-    "color": { "background": "var(--wp--preset--color--paper)", "text": "var(--wp--preset--color--ink)" },
-    "typography": { "fontFamily": "var(--wp--preset--font-family--heebo)", "fontSize": "var(--wp--preset--font-size--medium)", "lineHeight": "1.6" },
+    "color": {
+      "background": "var(--wp--preset--color--paper)",
+      "text": "var(--wp--preset--color--ink)"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--heebo)",
+      "fontSize": "var(--wp--preset--font-size--medium)",
+      "lineHeight": "1.6"
+    },
     "spacing": {
       "blockGap": "24px",
-      "padding": { "left": "clamp(20px, 5vw, 80px)", "right": "clamp(20px, 5vw, 80px)" }
+      "padding": {
+        "left": "clamp(20px, 5vw, 80px)",
+        "right": "clamp(20px, 5vw, 80px)"
+      }
     },
     "elements": {
-      "heading": { "typography": { "fontWeight": "900", "lineHeight": "1.1", "letterSpacing": "-0.01em" } },
-      "h1": { "typography": { "fontSize": "var(--wp--preset--font-size--xx-large)" } },
-      "h2": { "typography": { "fontSize": "var(--wp--preset--font-size--x-large)" } },
-      "h3": { "typography": { "fontSize": "var(--wp--preset--font-size--large)", "fontWeight": "700" } },
+      "heading": {
+        "typography": {
+          "fontWeight": "900",
+          "lineHeight": "1.1",
+          "letterSpacing": "-0.01em"
+        }
+      },
+      "h1": {
+        "typography": {
+          "fontSize": "var(--wp--preset--font-size--xx-large)"
+        }
+      },
+      "h2": {
+        "typography": {
+          "fontSize": "var(--wp--preset--font-size--x-large)"
+        }
+      },
+      "h3": {
+        "typography": {
+          "fontSize": "var(--wp--preset--font-size--large)",
+          "fontWeight": "700"
+        }
+      },
       "link": {
-        "color": { "text": "var(--wp--preset--color--ink)" },
-        "typography": { "fontWeight": "700", "textDecoration": "none" },
-        ":hover": { "typography": { "textDecoration": "underline" } }
+        "color": {
+          "text": "var(--wp--preset--color--ink)"
+        },
+        "typography": {
+          "fontWeight": "700",
+          "textDecoration": "none"
+        },
+        ":hover": {
+          "typography": {
+            "textDecoration": "underline"
+          }
+        }
       },
       "button": {
-        "color": { "background": "var(--wp--preset--color--action)", "text": "var(--wp--preset--color--ink)" },
-        "border": { "radius": "0", "width": "0" },
-        "typography": { "fontWeight": "700", "fontSize": "16px", "lineHeight": "1.2" },
-        "spacing": { "padding": { "top": "17px", "bottom": "17px", "left": "32px", "right": "32px" } },
-        ":hover": { "color": { "background": "var(--wp--preset--color--ink)", "text": "var(--wp--preset--color--action)" } },
-        ":focus": { "outline": { "color": "var(--wp--preset--color--ink)", "offset": "3px", "style": "solid", "width": "2px" } }
+        "color": {
+          "background": "var(--wp--preset--color--action)",
+          "text": "var(--wp--preset--color--ink)"
+        },
+        "border": {
+          "radius": "0",
+          "width": "0"
+        },
+        "typography": {
+          "fontWeight": "700",
+          "fontSize": "16px",
+          "lineHeight": "1.2"
+        },
+        "spacing": {
+          "padding": {
+            "top": "17px",
+            "bottom": "17px",
+            "left": "32px",
+            "right": "32px"
+          }
+        },
+        ":hover": {
+          "color": {
+            "background": "var(--wp--preset--color--ink)",
+            "text": "var(--wp--preset--color--action)"
+          }
+        },
+        ":focus": {
+          "outline": {
+            "color": "var(--wp--preset--color--ink)",
+            "offset": "3px",
+            "style": "solid",
+            "width": "2px"
+          }
+        }
       }
     },
     "blocks": {
-      "core/separator": { "color": { "text": "var(--wp--preset--color--line)" }, "border": { "width": "1px" } },
-      "core/quote": { "border": { "width": "0" }, "typography": { "fontSize": "var(--wp--preset--font-size--x-large)", "fontWeight": "700", "lineHeight": "1.4" } },
-      "core/details": { "border": { "bottom": { "color": "var(--wp--preset--color--line)", "width": "1px", "style": "solid" } }, "spacing": { "padding": { "top": "20px", "bottom": "20px" } } }
+      "core/separator": {
+        "color": {
+          "text": "var(--wp--preset--color--line)"
+        },
+        "border": {
+          "width": "1px"
+        }
+      },
+      "core/quote": {
+        "border": {
+          "width": "0"
+        },
+        "typography": {
+          "fontSize": "var(--wp--preset--font-size--x-large)",
+          "fontWeight": "700",
+          "lineHeight": "1.4"
+        }
+      },
+      "core/details": {
+        "border": {
+          "bottom": {
+            "color": "var(--wp--preset--color--line)",
+            "width": "1px",
+            "style": "solid"
+          }
+        },
+        "spacing": {
+          "padding": {
+            "top": "20px",
+            "bottom": "20px"
+          }
+        }
+      }
     }
   },
   "templateParts": [
-    { "name": "header", "title": "Header", "area": "header" },
-    { "name": "footer", "title": "Footer", "area": "footer" }
+    {
+      "name": "header",
+      "title": "Header",
+      "area": "header"
+    },
+    {
+      "name": "footer",
+      "title": "Footer",
+      "area": "footer"
+    }
   ],
   "customTemplates": [
-    { "name": "page-no-title", "title": "עמוד בלי כותרת (נחיתה)", "postTypes": ["page"] }
+    {
+      "name": "page-no-title",
+      "title": "עמוד בלי כותרת (נחיתה)",
+      "postTypes": [
+        "page"
+      ]
+    },
+    {
+      "name": "page-legal",
+      "title": "עמוד מדיניות (משפטי)",
+      "postTypes": [
+        "page"
+      ]
+    }
   ]
 }

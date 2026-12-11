@@ -1,0 +1,59 @@
+<?php
+/**
+ * FrameLuma theme functions.
+ *
+ * @package frameluma
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+define( 'FRAMELUMA_VERSION', '0.1.0' );
+
+add_action(
+	'after_setup_theme',
+	function () {
+		add_theme_support( 'woocommerce' );
+		add_theme_support( 'editor-styles' );
+		add_editor_style( 'assets/css/frameluma.css' );
+		remove_theme_support( 'core-block-patterns' );
+	}
+);
+
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		wp_enqueue_style( 'frameluma', get_theme_file_uri( 'assets/css/frameluma.css' ), array(), FRAMELUMA_VERSION );
+		wp_enqueue_script( 'frameluma', get_theme_file_uri( 'assets/js/frameluma.js' ), array(), FRAMELUMA_VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	}
+);
+
+add_action(
+	'init',
+	function () {
+		register_block_pattern_category( 'frameluma', array( 'label' => 'FrameLuma' ) );
+
+		register_block_style(
+			'core/button',
+			array(
+				'name'  => 'fl-outline',
+				'label' => 'מסגרת (משני)',
+			)
+		);
+		register_block_style(
+			'core/group',
+			array(
+				'name'  => 'fl-dark',
+				'label' => 'רקע שחור',
+			)
+		);
+		register_block_style(
+			'core/group',
+			array(
+				'name'  => 'fl-card',
+				'label' => 'כרטיס עם קו',
+			)
+		);
+	}
+);

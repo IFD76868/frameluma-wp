@@ -29,7 +29,7 @@ $fl_img = get_theme_file_uri( 'assets/img/' );
 <!-- /wp:buttons -->
 
 <!-- wp:paragraph -->
-<p><a href="#categories">ראו לפני ואחרי ↓</a></p>
+<p><a href="#proof">ראו לפני ואחרי ↓</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 

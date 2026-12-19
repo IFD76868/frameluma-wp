@@ -1,0 +1,173 @@
+/* FrameLuma Studio · אותה שפה של התבנית: שחור, לבן, צהוב פעולה אחד. */
+.fls-main { --ink: var(--wp--preset--color--ink, #1a1a1a); --act: var(--wp--preset--color--action, #fec603); --muted: var(--wp--preset--color--muted, #6b6b6b); --line: var(--wp--preset--color--line, #e5e5e5); --surface: var(--wp--preset--color--surface, #f2f2f2); }
+.fls-main { padding: 32px 20px 64px; }
+.fls-main h1 { font-size: clamp(28px, 4vw, 40px); margin: 0 0 8px; font-weight: 900; line-height: 1.15; }
+.fls-main h2 { font-size: 22px; margin: 32px 0 12px; font-weight: 900; }
+.fls-main h3 { font-size: 18px; margin: 20px 0 8px; }
+.fls-main a { color: inherit; }
+.fls-muted, .fls-hint { color: var(--muted); font-size: 14px; }
+.fls-hint { display: block; margin-top: 4px; }
+
+/* מבנה: ניווט צד בדסקטופ, לשוניות במובייל */
+.fls-layout { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 240px 1fr; gap: 40px; align-items: start; }
+.fls-nav { position: sticky; top: 96px; border-inline-end: 1px solid var(--line); padding-inline-end: 24px; }
+.fls-nav__store { display: flex; flex-direction: column; gap: 2px; margin-bottom: 16px; }
+.fls-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.fls-nav a { display: block; padding: 10px 12px; text-decoration: none; border-inline-start: 3px solid transparent; }
+.fls-nav a:hover { background: var(--surface); }
+.fls-nav a[aria-current="page"] { border-inline-start-color: var(--act); font-weight: 700; background: var(--surface); }
+.fls-nav__staff { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.fls-store-switch select { width: 100%; min-height: 40px; }
+.fls-store-switch label { font-size: 13px; color: var(--muted); }
+.fls-content { min-width: 0; }
+@media (max-width: 900px) {
+	.fls-layout { grid-template-columns: 1fr; gap: 16px; }
+	.fls-nav { position: static; border: 0; padding: 0; border-bottom: 1px solid var(--line); }
+	.fls-nav ul { flex-direction: row; overflow-x: auto; scrollbar-width: none; gap: 0; }
+	.fls-nav ul::-webkit-scrollbar { display: none; }
+	.fls-nav a { white-space: nowrap; border-inline-start: 0; border-bottom: 3px solid transparent; padding: 12px 14px; }
+	.fls-nav a[aria-current="page"] { border-bottom-color: var(--act); background: none; }
+	.fls-nav__staff { margin: 0; padding: 0; border: 0; }
+}
+
+/* כותרת עמוד */
+.fls-page-head { margin-bottom: 24px; }
+.fls-crumbs { font-size: 14px; color: var(--muted); margin: 0 0 8px; }
+.fls-meta { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; color: var(--muted); font-size: 14px; margin: 0; }
+
+/* כפתורים */
+.fls-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; background: var(--act); color: var(--ink) !important; border: 0; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; border-radius: 0; }
+.fls-btn:hover { background: var(--ink); color: var(--act) !important; }
+.fls-btn--ghost { background: transparent; box-shadow: inset 0 0 0 1.5px currentColor; }
+.fls-btn--ghost:hover { background: var(--act); color: var(--ink) !important; box-shadow: none; }
+.fls-btn--small { min-height: 40px; padding: 0 16px; font-size: 15px; }
+.fls-btn--wide { width: 100%; }
+.fls-btn--danger { background: #b3261e; color: #fff !important; }
+.fls-btn[disabled] { opacity: .6; cursor: progress; }
+.fls-link { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+.fls-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+:where(.fls-main) :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 6px var(--act); }
+
+/* טפסים: תוויות קבועות, שגיאה ליד השדה */
+.fls-form { max-width: 560px; }
+.fls-form--row { max-width: none; display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: end; }
+.fls-form--row .fls-field { margin: 0; }
+.fls-field { margin: 0 0 16px; display: flex; flex-direction: column; gap: 6px; }
+.fls-field--wide { flex-basis: 100%; }
+.fls-field label, .fls-field legend, .fls-label { font-weight: 700; font-size: 15px; }
+.fls-field input:not([type=radio]):not([type=checkbox]), .fls-field select, .fls-field textarea, .fls-filters input, .fls-filters select { min-height: 48px; padding: 10px 12px; border: 1px solid #8a8a8a; font: inherit; background: #fff; border-radius: 0; width: 100%; box-sizing: border-box; }
+.fls-field textarea { min-height: 96px; }
+fieldset.fls-field { border: 0; padding: 0; }
+fieldset.fls-field label { font-weight: 400; display: flex; gap: 8px; align-items: center; min-height: 44px; }
+.fls-check label { display: flex; gap: 8px; align-items: center; }
+.fls-inline { display: inline-flex; gap: 8px; align-items: center; margin: 0; }
+.fls-inline select { min-height: 40px; }
+
+/* הודעות */
+.fls-notice { padding: 14px 16px; margin: 0 0 20px; border-inline-start: 4px solid var(--ink); background: var(--surface); }
+.fls-notice--ok { border-color: #1e7a3a; background: #eef7f0; }
+.fls-notice--error { border-color: #b3261e; background: #fbeeed; }
+.fls-notice--info { border-color: var(--act); background: #fff9e0; }
+.fls-empty { padding: 20px; border: 1px dashed #c9c9c9; color: #3a3a3a; }
+
+/* שער כניסה */
+.fls-gate { max-width: 480px; margin: 24px auto; }
+.fls-card { border: 1px solid var(--line); padding: 24px; margin: 0 0 24px; background: #fff; }
+.fls-card--gate h1 { font-size: 32px; }
+
+/* מספרים */
+.fls-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 0 0 24px; }
+.fls-stat { display: flex; flex-direction: column; gap: 4px; padding: 18px; border: 1px solid var(--line); text-decoration: none; }
+a.fls-stat:hover { border-color: var(--ink); }
+.fls-stat__n { font-size: 36px; font-weight: 900; line-height: 1; }
+.fls-count { display: inline-block; min-width: 24px; padding: 0 6px; background: var(--surface); font-size: 13px; text-align: center; font-weight: 700; }
+
+/* רשימת עבודות */
+.fls-works { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.fls-work a { display: flex; gap: 14px; align-items: center; padding: 10px; border: 1px solid var(--line); text-decoration: none; }
+.fls-work a:hover { border-color: var(--ink); }
+.fls-work img, .fls-work__ph { width: 72px; height: 72px; object-fit: cover; background: var(--surface); flex: none; display: block; }
+.fls-work__main { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+
+/* תגיות מצב */
+.fls-badge { display: inline-block; padding: 3px 10px; font-size: 13px; font-weight: 700; background: var(--surface); white-space: nowrap; }
+.fls-badge--ready { background: var(--act); }
+.fls-badge--exception, .fls-badge--failed { background: #fbeeed; color: #8c1d18; }
+.fls-badge--approved, .fls-badge--waived, .fls-badge--closed_no_reply { background: #eef7f0; color: #14532d; }
+
+/* סינון */
+.fls-filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 0 0 16px; }
+.fls-filters label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 700; min-width: 150px; }
+.fls-reset { align-self: center; }
+.fls-tabs { display: flex; flex-wrap: wrap; gap: 4px 16px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+.fls-tabs a { padding: 10px 0; text-decoration: none; border-bottom: 3px solid transparent; }
+.fls-tabs a[aria-current="page"] { border-bottom-color: var(--act); font-weight: 700; }
+.fls-pager { display: flex; gap: 6px; margin-top: 20px; }
+.fls-pager a, .fls-pager span { min-width: 44px; min-height: 44px; display: grid; place-items: center; border: 1px solid var(--line); text-decoration: none; }
+.fls-pager [aria-current] { background: var(--ink); color: #fff; }
+
+/* טבלאות */
+.fls-table { width: 100%; border-collapse: collapse; margin: 0 0 16px; font-size: 15px; }
+.fls-table th, .fls-table td { text-align: start; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.fls-table thead th { font-size: 13px; color: var(--muted); font-weight: 700; }
+.fls-table--compact th, .fls-table--compact td { padding: 8px 10px; }
+@media (max-width: 700px) {
+	.fls-table thead { display: none; }
+	.fls-table tr { display: block; border-bottom: 1px solid var(--line); padding: 8px 0; }
+	.fls-table td, .fls-table th { display: block; border: 0; padding: 4px 0; }
+}
+.fls-list { padding-inline-start: 20px; }
+.fls-list li { margin-bottom: 6px; }
+
+/* בדיקת תמונה */
+.fls-review { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 32px; align-items: start; }
+.fls-review__decide { position: sticky; top: 96px; border: 1px solid var(--line); padding: 20px; }
+.fls-review__decide h2 { margin-top: 0; }
+@media (max-width: 900px) { .fls-review { grid-template-columns: 1fr; } .fls-review__decide { position: static; } }
+.fls-decision { margin: 0 0 16px; }
+.fls-fix { border-top: 1px solid var(--line); padding: 12px 0; }
+.fls-fix summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; gap: 6px; }
+.fls-waive { margin-top: 12px; }
+.fls-note { background: var(--surface); padding: 12px 14px; margin-top: 12px; }
+.fls-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fls-pair img, .fls-preview { width: 100%; max-width: 480px; display: block; background: var(--surface); }
+.fls-sticky { display: none; }
+@media (max-width: 900px) {
+	.fls-sticky { display: block; position: fixed; inset-inline: 0; bottom: 0; z-index: 60; background: var(--ink); padding: 10px 20px calc(10px + env(safe-area-inset-bottom)); transition: transform .2s; }
+	.fls-sticky.is-hidden { transform: translateY(110%); }
+	body:has(.fls-sticky) .fls-main { padding-bottom: 96px; }
+}
+
+/* היסטוריה */
+.fls-history { margin-top: 40px; }
+.fls-timeline { list-style: none; padding: 0; margin: 0; border-inline-start: 2px solid var(--line); }
+.fls-timeline li { padding: 6px 16px; position: relative; font-size: 15px; }
+.fls-timeline li::before { content: ""; position: absolute; inset-inline-start: -6px; top: 13px; width: 10px; height: 10px; background: var(--act); }
+.fls-timeline code { font-size: 12px; color: var(--muted); }
+.fls-versions { display: flex; flex-wrap: wrap; gap: 8px 20px; list-style: none; padding: 0; }
+
+/* שלבי קליטה */
+.fls-steps { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; counter-reset: s; margin: 0 0 16px; }
+.fls-steps li { counter-increment: s; padding: 10px 14px; border: 1px solid var(--line); font-size: 14px; }
+.fls-steps li::before { content: counter(s) " · "; font-weight: 700; }
+.fls-steps .is-done { background: var(--surface); }
+.fls-steps .is-current { border-color: var(--ink); background: var(--act); font-weight: 700; }
+.fls-roles { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; font-size: 14px; color: #3a3a3a; }
+.fls-roles dt { font-weight: 700; }
+
+/* פניות */
+.fls-leads { display: grid; gap: 8px; margin-bottom: 24px; }
+.fls-lead { border: 1px solid var(--line); }
+.fls-lead summary { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 14px; cursor: pointer; }
+.fls-lead__kind { font-size: 12px; font-weight: 700; color: var(--muted); }
+.fls-lead__body { padding: 0 14px 14px; }
+.fls-request { border-top: 1px solid var(--line); padding-top: 8px; }
+
+/* גיליון אישור */
+.fls-sheet { border: 0; padding: 24px; max-width: 440px; width: calc(100% - 40px); }
+.fls-sheet::backdrop { background: rgba(0,0,0,.6); }
+@media (max-width: 600px) { .fls-sheet { margin: auto 0 0; max-width: none; width: 100%; padding-bottom: calc(24px + env(safe-area-inset-bottom)); } }
+.screen-reader-text { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(1px,1px,1px,1px); white-space: nowrap; }
+
+/* אישור הזמנה ב-WooCommerce */
+.fls-receipt { border: 1px solid #e5e5e5; padding: 20px; margin: 0 0 24px; }

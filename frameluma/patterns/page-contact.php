@@ -18,9 +18,9 @@
 <!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"48px"},"margin":{"top":"var:preset|spacing|50"}}}} -->
 <div class="wp-block-columns" style="margin-top:var(--wp--preset--spacing--50)"><!-- wp:column {"width":"60%"} -->
 <div class="wp-block-column" style="flex-basis:60%"><!-- wp:group {"className":"fl-fit","layout":{"type":"default"}} -->
-<div class="wp-block-group fl-fit"><!-- wp:paragraph {"className":"fl-placeholder"} -->
-<p class="fl-placeholder">[טופס יצירת קשר: להחליף בבלוק של תוסף הטפסים. שדות: שם *, אימייל או טלפון *, ההודעה *. כפתור: שליחה]</p>
-<!-- /wp:paragraph --></div>
+<div class="wp-block-group fl-fit"><!-- wp:shortcode -->
+[fl_contact_form]
+<!-- /wp:shortcode --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column -->
 

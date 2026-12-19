@@ -85,6 +85,11 @@ header.wp-block-template-part:has(.fl-header) { position: sticky; top: 0; z-inde
 .is-style-fl-dark .wp-block-quote cite { color: #bdbdbd; }
 /* מונה הסליידר: ספרות משמאל לימין גם בעמוד RTL */
 .fl-slider .fl-counter { direction: ltr; unicode-bidi: isolate; }
+/* סליידר עם שקופית אחת: בלי לשוניות וחצים (גם בלי JS) */
+.fl-slider:not(:has(.fl-slide + .fl-slide)) .fl-tabs,
+.fl-slider:not(:has(.fl-slide + .fl-slide)) .fl-controls,
+.fl-slider.fl-single .fl-tabs,
+.fl-slider.fl-single .fl-controls { display: none; }
 
 /* ניווט בעמודי המדיניות: העמוד הנוכחי מסומן בצהוב */
 .fl-legal-nav a { font-weight: 400; border-inline-start: 3px solid transparent; padding-inline-start: 12px; display: block; }
@@ -93,3 +98,112 @@ header.wp-block-template-part:has(.fl-header) { position: sticky; top: 0; z-inde
 /* פוטר תמיד בתחתית גם בעמוד קצר */
 .wp-site-blocks { min-height: 100vh; display: flex; flex-direction: column; }
 .wp-site-blocks > main { flex: 1 0 auto; }
+
+/* ------------------------------------------------------------------
+ * השוואת מקור ותוצאה. מקור מימין (RTL), תוצאה משמאל.
+ * --fl-pos = רוחב המקור מימין.
+ * ------------------------------------------------------------------ */
+.fl-compare { --fl-pos: 50%; position: relative; }
+.fl-compare__viewport { position: relative; overflow: hidden; aspect-ratio: 1 / 1; background: var(--wp--preset--color--surface); touch-action: pan-y; user-select: none; }
+.fl-compare__zoom { position: absolute; inset: 0; transition: transform .2s ease; }
+.fl-compare__zoom img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.fl-compare__zoom [data-fl-src] { clip-path: inset(0 0 0 calc(100% - var(--fl-pos))); }
+.fl-compare__line { position: absolute; top: 0; bottom: 0; inset-inline-start: var(--fl-pos); width: 2px; background: var(--wp--preset--color--action); transform: translateX(50%); pointer-events: none; }
+[dir="ltr"] .fl-compare__line { transform: translateX(-50%); }
+.fl-compare__line::after { content: "⇆"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; display: grid; place-items: center; background: var(--wp--preset--color--action); color: var(--wp--preset--color--ink); font-weight: 700; }
+.fl-compare__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+.fl-compare__range:focus-visible ~ .fl-compare__line::after { outline: 3px solid var(--wp--preset--color--ink); outline-offset: 2px; }
+.fl-compare__label { position: absolute; top: 12px; padding: 4px 10px; font-size: 13px; font-weight: 700; background: rgba(26,26,26,.85); color: #fff; pointer-events: none; }
+.fl-compare__label--src { inset-inline-start: 12px; }
+.fl-compare__label--res { inset-inline-end: 12px; }
+.fl-compare__label--only { display: none; inset-inline-end: 12px; }
+.fl-compare.is-result-only [data-fl-src],
+.fl-compare.is-result-only .fl-compare__line,
+.fl-compare.is-result-only .fl-compare__range,
+.fl-compare.is-result-only .fl-compare__label--src,
+.fl-compare.is-result-only .fl-compare__label--res,
+.fl-compare.is-result-only [data-fl-show] { display: none; }
+.fl-compare.is-result-only .fl-compare__label--only { display: block; }
+.fl-compare.is-zoomed .fl-compare__range { pointer-events: none; }
+.fl-compare.is-zoomed .fl-compare__viewport { cursor: grab; touch-action: none; }
+.fl-compare.is-loading .fl-compare__viewport { opacity: .55; }
+.fl-compare.is-error .fl-compare__viewport::after { content: "לא הצלחנו לטעון את הזוג. נסו שוב."; position: absolute; inset: auto 0 0; padding: 10px; background: var(--wp--preset--color--ink); color: #fff; font-size: 14px; }
+.fl-compare__tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.fl-compare__tools button { min-height: 44px; padding: 0 16px; border: 1.5px solid currentColor; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.fl-compare__tools button[aria-pressed="true"] { background: var(--wp--preset--color--action); color: var(--wp--preset--color--ink); border-color: var(--wp--preset--color--action); font-weight: 700; }
+.fl-compare__caption { margin: 0; font-weight: 700; margin-inline-end: auto; }
+@media (prefers-reduced-motion: reduce) { .fl-compare__zoom { transition: none; } }
+
+/* גלריית דגמים וחלון השוואה */
+.fl-gallery__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+@media (max-width: 781px) { .fl-gallery__grid { grid-template-columns: 1fr; } }
+.fl-gallery__item { display: block; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: zoom-in; }
+.fl-gallery__item img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: var(--wp--preset--color--surface); }
+.fl-gallery__item span { display: block; margin-top: 8px; font-size: 14px; }
+.fl-gallery__item:focus-visible { outline: 3px solid var(--wp--preset--color--action); outline-offset: 3px; }
+.fl-lightbox { width: min(960px, 100vw); max-width: 100vw; max-height: 100dvh; padding: 20px; border: 0; background: var(--wp--preset--color--ink); color: #fff; overflow: auto; }
+.fl-lightbox::backdrop { background: rgba(0,0,0,.8); }
+.fl-lightbox__bar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.fl-lightbox__bar button { width: 44px; height: 44px; border: 1.5px solid #fff; background: transparent; color: #fff; font-size: 18px; cursor: pointer; }
+.fl-lightbox__bar button:hover { background: var(--wp--preset--color--action); color: var(--wp--preset--color--ink); border-color: var(--wp--preset--color--action); }
+.fl-lightbox__count { direction: ltr; unicode-bidi: isolate; font-weight: 700; }
+.fl-lightbox [data-fl-lb-close] { margin-inline-start: auto; }
+.fl-lightbox .fl-compare__viewport { max-height: 72dvh; }
+@media (max-width: 781px) { .fl-lightbox { padding: 12px; height: 100dvh; } }
+
+/* כרטיס עבודה */
+.fl-work-card { padding: 0 !important; }
+.fl-work-card__link { display: block; padding: 24px; color: inherit; text-decoration: none; }
+.fl-work-card__imgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+.fl-work-card__imgs img { width: 100%; aspect-ratio: 1/1; object-fit: cover; display: block; }
+.fl-work-card__store { display: block; font-size: 14px; color: var(--wp--preset--color--muted); }
+.fl-work-card__title { display: block; font-weight: 900; font-size: 24px; margin: 4px 0 8px; }
+.fl-work-card__brief { display: block; }
+.fl-work-card__cta { display: inline-block; margin-top: 16px; font-weight: 700; border-bottom: 3px solid var(--wp--preset--color--action); }
+.fl-work-card__link:hover .fl-work-card__cta { background: var(--wp--preset--color--action); }
+
+/* מאמר ומדריך */
+.fl-crumbs a { color: inherit; }
+.fl-short-answer { border-inline-start: 4px solid var(--wp--preset--color--action); padding-inline-start: 16px; }
+.fl-toc { border: 1px solid var(--wp--preset--color--line); padding: 20px 24px; margin: 32px 0; }
+.fl-toc ol { margin: 8px 0 0; padding-inline-start: 20px; }
+.fl-toc a { color: inherit; }
+.fl-next, .fl-finish { margin-top: 48px; padding: 24px; background: var(--wp--preset--color--ink); color: #fff; }
+.fl-next a, .fl-finish a { color: var(--wp--preset--color--action); font-weight: 700; }
+.fl-guide h2[id] { scroll-margin-top: 96px; }
+
+/* מרכז הידע */
+.fl-learn__form { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0; align-items: end; }
+.fl-learn__form label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 700; }
+.fl-learn__form input, .fl-learn__form select { min-height: 48px; padding: 0 12px; border: 1px solid #9a9a9a; font: inherit; background: #fff; border-radius: 0; }
+.fl-learn__form input[type=search] { min-width: 260px; }
+.fl-learn__form button { min-height: 48px; padding: 0 24px; border: 0; background: var(--wp--preset--color--action); font: inherit; font-weight: 700; cursor: pointer; }
+.fl-learn__reset { align-self: center; }
+.fl-learn__list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.fl-learn__item a { display: block; height: 100%; padding: 20px; border: 1px solid var(--wp--preset--color--line); color: inherit; text-decoration: none; }
+.fl-learn__item a:hover { border-color: var(--wp--preset--color--ink); }
+.fl-learn__type { font-size: 13px; font-weight: 700; color: var(--wp--preset--color--muted); }
+.fl-learn__title { display: block; font-weight: 700; font-size: 20px; margin: 6px 0; }
+.fl-learn__pager { display: flex; gap: 8px; margin-top: 32px; }
+.fl-learn__pager a, .fl-learn__pager span { min-width: 44px; min-height: 44px; display: grid; place-items: center; border: 1px solid var(--wp--preset--color--line); color: inherit; }
+.fl-learn__pager [aria-current] { background: var(--wp--preset--color--ink); color: #fff; }
+
+/* טפסים ציבוריים (תוסף frameluma-studio): תווית קבועה, שגיאה צמודה לשדה */
+.fl-lead-form .fl-field { margin: 0 0 16px; display: flex; flex-direction: column; gap: 6px; border: 0; padding: 0; }
+.fl-lead-form label, .fl-lead-form legend { font-weight: 700; font-size: 15px; }
+.fl-lead-form input:not([type=radio]), .fl-lead-form textarea { width: 100%; background: transparent; border: 1px solid #8a8a8a; color: inherit; padding: 14px 16px; font: inherit; border-radius: 0; box-sizing: border-box; }
+.fl-lead-form input:focus, .fl-lead-form textarea:focus { outline: 2px solid var(--wp--preset--color--action); outline-offset: 2px; }
+.fl-lead-form .fl-radio { font-weight: 400; display: inline-flex; gap: 8px; align-items: center; min-height: 44px; margin-inline-end: 20px; }
+.fl-lead-form .has-error input, .fl-lead-form .has-error textarea { border-color: #ff6b5e; }
+.fl-error { color: #ff6b5e; font-size: 14px; font-weight: 700; }
+.wp-block-group:not(.is-style-fl-dark) .fl-error { color: #b3261e; }
+.fl-form-error { padding: 12px 14px; border-inline-start: 4px solid #ff6b5e; margin-bottom: 16px; }
+.fl-lead-form button { background: var(--wp--preset--color--action); color: var(--wp--preset--color--ink); border: 0; padding: 17px 32px; font: inherit; font-weight: 700; cursor: pointer; }
+.fl-lead-form button[disabled] { opacity: .6; cursor: progress; }
+.fl-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.fl-privacy { font-size: 14px; opacity: .8; }
+.fl-lead-ok { padding: 20px; border-inline-start: 4px solid var(--wp--preset--color--action); font-weight: 700; font-size: 18px; }
+
+/* אישור הזמנה */
+.fls-receipt { border: 1px solid var(--wp--preset--color--line); padding: 20px; margin: 0 0 24px; }
+.fls-receipt h2 { margin-top: 0; }

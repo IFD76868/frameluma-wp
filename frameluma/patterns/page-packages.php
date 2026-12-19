@@ -42,7 +42,7 @@
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/?fl_add=FL-MONTHLY-20">הוספה לעגלה</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" rel="nofollow" href="/?fl_add=FL-MONTHLY-20">הוספה לעגלה</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></div>
@@ -64,7 +64,7 @@
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/?fl_add=FL-MONTHLY-50">הוספה לעגלה</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" rel="nofollow" href="/?fl_add=FL-MONTHLY-50">הוספה לעגלה</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></div>
@@ -100,7 +100,7 @@
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/?fl_add=FL-ONCE-20">הוספה לעגלה</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" rel="nofollow" href="/?fl_add=FL-ONCE-20">הוספה לעגלה</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></div>
@@ -122,7 +122,7 @@
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="/?fl_add=FL-ONCE-50">הוספה לעגלה</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" rel="nofollow" href="/?fl_add=FL-ONCE-50">הוספה לעגלה</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></div>

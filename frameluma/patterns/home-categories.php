@@ -3,6 +3,7 @@
  * Title: בית · אותו עיקרון בכל קטגוריה
  * Slug: frameluma/home-categories
  * Categories: frameluma
+ * Description: לא בעמוד הבית עד שיש לפחות שתי קטגוריות עם אישור פרסום.
  */
 $fl_img = get_theme_file_uri( 'assets/img/' );
 ?>

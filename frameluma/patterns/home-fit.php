@@ -3,7 +3,7 @@
  * Title: בית · בדיקת התאמה (טופס)
  * Slug: frameluma/home-fit
  * Categories: frameluma
- * Description: מחליפים את הפסקה בטופס של תוסף הטפסים. השדות והמחלקה fl-fit מעוצבים מראש.
+ * Description: הטופס בא מתוסף frameluma-studio (קוד קצר fl_fit_form). שומר ליד אחד בלוח נריה.
  */
 ?>
 <!-- wp:group {"tagName":"section","anchor":"fit","className":"is-style-fl-dark","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1280px"}} -->
@@ -34,9 +34,9 @@
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:group {"className":"fl-fit","layout":{"type":"default"}} -->
-<div class="wp-block-group fl-fit"><!-- wp:paragraph {"className":"fl-placeholder"} -->
-<p class="fl-placeholder">[טופס בדיקת התאמה: להחליף בבלוק של תוסף הטפסים. שדות: קישור לחנות *, אימייל או טלפון *. כפתור: שליחה לבדיקת התאמה]</p>
-<!-- /wp:paragraph --></div>
+<div class="wp-block-group fl-fit"><!-- wp:shortcode -->
+[fl_fit_form]
+<!-- /wp:shortcode --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column --></div>
 <!-- /wp:columns --></section>

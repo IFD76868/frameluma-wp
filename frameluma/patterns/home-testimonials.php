@@ -3,6 +3,7 @@
  * Title: בית · מה אומרות החנויות
  * Slug: frameluma/home-testimonials
  * Categories: frameluma
+ * Description: לא בעמוד הבית עד שיש ציטוטים אמיתיים עם אישור פרסום.
  */
 ?>
 <!-- wp:group {"tagName":"section","anchor":"testimonials","className":"is-style-fl-dark","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1280px"}} -->

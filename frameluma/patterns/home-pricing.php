@@ -11,7 +11,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"fontSize":"large"} -->
-<p class="has-large-font-size">מחירון פיילוט לתמונות מוצר, לפני מע״מ. הגדרת סגנון הקטלוג הראשון כלולה.</p>
+<p class="has-large-font-size">מחירון לתמונות מוצר. כל המחירים כוללים מע״מ. הגדרת סגנון הקטלוג הראשון כלולה.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:columns {"style":{"spacing":{"blockGap":{"left":"16px"}}}} -->

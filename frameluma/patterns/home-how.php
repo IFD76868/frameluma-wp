@@ -87,6 +87,6 @@
 <!-- /wp:columns -->
 
 <!-- wp:paragraph -->
-<p><a href="/how/">לכל הפרטים ←</a></p>
+<p><a href="/how-it-works/">לכל הפרטים ←</a></p>
 <!-- /wp:paragraph --></section>
 <!-- /wp:group -->

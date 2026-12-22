@@ -79,6 +79,19 @@ add_action(
 		header( 'X-Robots-Tag: noindex, nofollow', true );
 		$access = $routes[ $route ][1];
 
+		// מצב מערכת: הסטודיו של וורדפרס כבוי, והלקוחות והצוות עובדים במערכת. לוח הפניות נשאר.
+		if ( fls_pilot_mode() ) {
+			$target = fls_pilot_target( $route, $access );
+			if ( $target ) {
+				wp_safe_redirect( $target );
+				exit;
+			}
+			if ( ! is_user_logged_in() ) {
+				wp_safe_redirect( wp_login_url( home_url( add_query_arg( array() ) ) ) );
+				exit;
+			}
+		}
+
 		if ( 'gate' !== $access && ! is_user_logged_in() ) {
 			// קישור ישיר חוזר ליעד אחרי זיהוי ובדיקת הרשאות.
 			$back = home_url( add_query_arg( array() ) );

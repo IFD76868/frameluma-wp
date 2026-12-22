@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FRAMELUMA_VERSION', '0.4.0' );
+define( 'FRAMELUMA_VERSION', '0.5.0' );
 
 add_action(
 	'after_setup_theme',
@@ -59,30 +59,38 @@ add_action(
 );
 
 /**
- * WooCommerce מוסיף אוטומטית אייקון חשבון לכותרת. אצלנו יש "כניסה לסטודיו", אז מסירים כפילות.
+ * WooCommerce מוסיף אוטומטית אייקון חשבון לכותרת. אצלנו יש "כניסה" למערכת, אז מסירים אותו.
  */
 add_filter(
 	'hooked_block_types',
 	function ( $hooked, $position, $anchor, $context ) {
-		return array_values( array_diff( $hooked, array( 'woocommerce/customer-account' ) ) );
+		return array_values( array_diff( $hooked, array( 'woocommerce/customer-account', 'woocommerce/mini-cart' ) ) );
 	},
 	20,
 	4
 );
 
 /**
- * הוספה לעגלה לפי מק״ט: /?fl_add=FL-ONCE-20
- * כך כפתורי עמוד החבילות לא תלויים במזהה המוצר, שמשתנה בין התקנות.
+ * כפתורי החבילות: /?fl_start=FL-ONCE-20 (וגם הקישור הישן /?fl_add=).
+ * העגלה של WooCommerce לא בשימוש: התשלום והיתרה נמצאים במערכת (pilot.frameluma.com).
+ * התוסף FrameLuma Studio מפנה להרשמה במערכת, או לבדיקת ההתאמה כל עוד ההרשמה סגורה.
+ * אם התוסף כבוי, נופלים לבדיקת ההתאמה.
  */
 add_action(
 	'template_redirect',
 	function () {
-		if ( empty( $_GET['fl_add'] ) || ! function_exists( 'WC' ) ) {
+		if ( empty( $_GET['fl_start'] ) && empty( $_GET['fl_add'] ) ) {
 			return;
 		}
-		// קישור פעולה: לא לאינדוקס ולא למטמון.
 		nocache_headers();
 		header( 'X-Robots-Tag: noindex, nofollow', true );
+
+		// מצב "ישן" בתוסף (הסטודיו של וורדפרס ועגלת WooCommerce): הוספה לעגלה לפי מק״ט, כמו בגרסה 0.4.0.
+		$legacy_cart = ! empty( $_GET['fl_add'] ) && function_exists( 'fls_pilot_mode' ) && ! fls_pilot_mode() && function_exists( 'WC' );
+		if ( ! $legacy_cart ) {
+			wp_safe_redirect( home_url( '/#fit' ) );
+			exit;
+		}
 
 		// טעינה מוקדמת של הדפדפן (prefetch/prerender) לא מוסיפה לעגלה.
 		$purpose = sanitize_text_field( wp_unslash( $_SERVER['HTTP_SEC_PURPOSE'] ?? ( $_SERVER['HTTP_PURPOSE'] ?? '' ) ) );
@@ -117,7 +125,8 @@ add_action(
 
 		wp_safe_redirect( wc_get_cart_url() );
 		exit;
-	}
+	},
+	20
 );
 
 /* ------------------------------------------------------------------

@@ -88,7 +88,7 @@
 		input.parentNode.appendChild(hint);
 		function upd() {
 			var v = Math.max(0, parseInt(input.value || '0', 10)) * parseInt(input.getAttribute('data-fls-price'), 10) / 100;
-			hint.textContent = 'סכום משוער: ' + v.toLocaleString('he-IL') + ' ₪ לפני מע״מ';
+			hint.textContent = 'סכום משוער: ' + v.toLocaleString('he-IL') + ' ₪ כולל מע״מ';
 		}
 		input.addEventListener('input', upd); upd();
 	});

@@ -18,6 +18,34 @@ add_action(
 		foreach ( array( 'fls_sales_email', 'fls_ops_email', 'fls_terms_version' ) as $k ) {
 			register_setting( 'fls', $k, array( 'sanitize_callback' => 'sanitize_text_field' ) );
 		}
+		register_setting(
+			'fls',
+			'fls_studio_mode',
+			array(
+				'sanitize_callback' => function ( $v ) {
+					return 'legacy' === $v ? 'legacy' : 'pilot';
+				},
+			)
+		);
+		register_setting(
+			'fls',
+			'fls_pilot_url',
+			array(
+				'sanitize_callback' => function ( $v ) {
+					$v = esc_url_raw( trim( (string) $v ), array( 'https' ) );
+					return $v ? untrailingslashit( $v ) : '';
+				},
+			)
+		);
+		register_setting(
+			'fls',
+			'fls_signup_open',
+			array(
+				'sanitize_callback' => function ( $v ) {
+					return $v ? '1' : '';
+				},
+			)
+		);
 	}
 );
 
@@ -29,6 +57,20 @@ function fls_settings_page() {
 		<h1>FrameLuma Studio</h1>
 		<form method="post" action="options.php">
 			<?php settings_fields( 'fls' ); ?>
+			<h2>השקה</h2>
+			<table class="form-table">
+				<tr><th>מצב האתר</th><td>
+					<label><input type="radio" name="fls_studio_mode" value="pilot" <?php checked( fls_pilot_mode() ); ?> <?php disabled( defined( 'FLS_STUDIO_MODE' ) ); ?>> מערכת: האתר מוביל רק למערכת. הסטודיו של וורדפרס, העגלה והקופה כבויים. טפסים, לידים, לוח הפניות ומרכז הידע נשארים.</label><br>
+					<label><input type="radio" name="fls_studio_mode" value="legacy" <?php checked( ! fls_pilot_mode() ); ?> <?php disabled( defined( 'FLS_STUDIO_MODE' ) ); ?>> ישן: הסטודיו של וורדפרס ועגלת WooCommerce, כמו בגרסה 0.1.0.</label>
+					<?php if ( defined( 'FLS_STUDIO_MODE' ) ) : ?><p class="description">נקבע ב-wp-config (FLS_STUDIO_MODE).</p><?php endif; ?>
+				</td></tr>
+				<tr><th><label for="fls_pilot_url">כתובת המערכת</label></th><td><input class="regular-text" dir="ltr" id="fls_pilot_url" name="fls_pilot_url" placeholder="https://pilot.frameluma.com" value="<?php echo esc_attr( get_option( 'fls_pilot_url', '' ) ); ?>" <?php disabled( defined( 'FLS_PILOT_URL' ) ); ?>><p class="description">ריק = <?php echo esc_html( 'https://pilot.frameluma.com' ); ?>. כרגע: <code><?php echo esc_html( fls_pilot_url() ); ?></code></p></td></tr>
+				<tr><th>הרשמה עצמית במערכת</th><td>
+					<label><input type="checkbox" name="fls_signup_open" value="1" <?php checked( fls_signup_open() ); ?> <?php disabled( defined( 'FLS_SIGNUP_OPEN' ) ); ?>> פתוחה לציבור</label>
+					<p class="description">לסמן רק אחרי שההרשמה במערכת נפתחה (SIGNUP_OPEN=1, PayPlus ומייל מוגדרים). כל עוד לא מסומן, "להתחיל בחינם" וכפתורי החבילות מובילים לבדיקת ההתאמה (ליד), והכניסה מובילה ל-<code>/pilot/login</code>. כשמסומן, הם מובילים ל-<code>/pilot/start</code>.</p>
+				</td></tr>
+			</table>
+			<h2>צוות</h2>
 			<table class="form-table">
 				<tr><th><label for="fls_sales_email">מיילים ללוח הפניות (נריה)</label></th><td><input class="regular-text" id="fls_sales_email" name="fls_sales_email" value="<?php echo esc_attr( get_option( 'fls_sales_email' ) ); ?>"><p class="description">כמה כתובות מופרדות בפסיק.</p></td></tr>
 				<tr><th><label for="fls_ops_email">מיילים לתפעול (עירית)</label></th><td><input class="regular-text" id="fls_ops_email" name="fls_ops_email" value="<?php echo esc_attr( get_option( 'fls_ops_email' ) ); ?>"></td></tr>
@@ -44,7 +86,7 @@ function fls_settings_page() {
 			<li>מק״טים נדרשים: <?php echo esc_html( implode( ', ', array_keys( FL_Units::PLANS ) ) ); ?></li>
 			<li>תפקידי צוות: fl_ops (תפעול), fl_production (הפקה), fl_sales (מכירות). מגדירים בעמוד המשתמש.</li>
 		</ul>
-		<p><a href="<?php echo esc_url( home_url( '/ops/' ) ); ?>">ללוח ההפקות</a> · <a href="<?php echo esc_url( home_url( '/accounts/' ) ); ?>">ללוח הפניות</a></p>
+		<p><?php if ( ! fls_pilot_mode() ) : ?><a href="<?php echo esc_url( home_url( '/ops/' ) ); ?>">ללוח ההפקות</a> · <?php endif; ?><a href="<?php echo esc_url( home_url( '/accounts/' ) ); ?>">ללוח הפניות</a></p>
 	</div>
 	<?php
 }

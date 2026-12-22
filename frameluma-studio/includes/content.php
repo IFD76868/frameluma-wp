@@ -159,15 +159,18 @@ add_filter(
 		$out .= $html;
 
 		// GUIDE-02: אורח לטופס, מאשר לסטודיו, מפיק מורשה בשירות עצמי להפקה.
-		$store = is_user_logged_in() ? fls_current_store() : null;
-		if ( $store && fls_can( 'produce', $store ) && fls_self_service_open( $store ) ) {
+		$store = ( is_user_logged_in() && ! fls_pilot_mode() ) ? fls_current_store() : null;
+		if ( fls_pilot_mode() && fls_signup_open() ) {
+			$cta = array( fls_start_url(), 'להתחיל בחינם' );
+		} elseif ( $store && fls_can( 'produce', $store ) && fls_self_service_open( $store ) ) {
 			$cta = array( '/studio/new/', 'להפקה חדשה' );
 		} elseif ( $store ) {
 			$cta = array( '/studio/', 'לסטודיו' );
 		} else {
 			$cta = array( '/#fit', 'בדיקת התאמה' );
 		}
-		$out .= '<div class="fl-finish"><strong>סיימתם?</strong> <a href="' . esc_url( home_url( $cta[0] ) ) . '" data-fl-cta="GUIDE-02">' . esc_html( $cta[1] ) . ' ←</a></div>';
+		$href = 0 === strpos( $cta[0], 'http' ) ? $cta[0] : home_url( $cta[0] );
+		$out .= '<div class="fl-finish"><strong>סיימתם?</strong> <a href="' . esc_url( $href ) . '" data-fl-cta="GUIDE-02">' . esc_html( $cta[1] ) . ' ←</a></div>';
 		return $out;
 	},
 	20
@@ -195,7 +198,7 @@ add_filter(
 add_filter(
 	'render_block_core/navigation-link',
 	function ( $html, $block ) {
-		if ( is_user_logged_in() && isset( $block['attrs']['url'] ) && '/studio/login/' === $block['attrs']['url'] ) {
+		if ( ! fls_pilot_mode() && is_user_logged_in() && isset( $block['attrs']['url'] ) && '/studio/login/' === $block['attrs']['url'] ) {
 			$dest = fls_default_destination( get_current_user_id() );
 			$html = str_replace( array( 'href="/studio/login/"', '>כניסה לסטודיו<' ), array( 'href="' . esc_url( $dest ) . '"', '>הסטודיו שלי<' ), $html );
 			$html = preg_replace( '#href="[^"]*/studio/login/"#', 'href="' . esc_url( $dest ) . '"', $html );

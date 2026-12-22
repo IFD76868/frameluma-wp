@@ -3,7 +3,7 @@
  * Title: עמוד · חבילות
  * Slug: frameluma/page-packages
  * Categories: frameluma
- * Description: לעמוד /packages. הכפתורים מוסיפים לעגלה לפי מק״ט (FL-ONCE-20 וכו).
+ * Description: לעמוד /packages. הכפתורים מובילים להרשמה במערכת (?fl_start=מק״ט); כל עוד ההרשמה סגורה, לבדיקת ההתאמה.
  */
 ?>
 <!-- wp:group {"tagName":"section","anchor":"packages-hero","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1280px"}} -->
@@ -12,7 +12,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"fontSize":"large"} -->
-<p class="has-large-font-size">מחירון פיילוט לתמונות מוצר על רקע (פקשוטים), לפני מע״מ. הגדרת סגנון הקטלוג הראשון כלולה בכל חבילה.</p>
+<p class="has-large-font-size">מחירון לתמונות מוצר על רקע (פקשוטים). כל המחירים כוללים מע״מ. הגדרת סגנון הקטלוג הראשון כלולה בכל חבילה.</p>
 <!-- /wp:paragraph --></section>
 <!-- /wp:group -->
 
@@ -42,7 +42,7 @@
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" rel="nofollow" href="/?fl_add=FL-MONTHLY-20">הוספה לעגלה</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" rel="nofollow" href="/?fl_start=FL-MONTHLY-20">להתחיל בחינם</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></div>
@@ -64,7 +64,7 @@
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" rel="nofollow" href="/?fl_add=FL-MONTHLY-50">הוספה לעגלה</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" rel="nofollow" href="/?fl_start=FL-MONTHLY-50">להתחיל בחינם</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></div>
@@ -100,7 +100,7 @@
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" rel="nofollow" href="/?fl_add=FL-ONCE-20">הוספה לעגלה</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" rel="nofollow" href="/?fl_start=FL-ONCE-20">להתחיל בחינם</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></div>
@@ -122,7 +122,7 @@
 
 <!-- wp:buttons -->
 <div class="wp-block-buttons"><!-- wp:button -->
-<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" rel="nofollow" href="/?fl_add=FL-ONCE-50">הוספה לעגלה</a></div>
+<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" rel="nofollow" href="/?fl_start=FL-ONCE-50">להתחיל בחינם</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></div>

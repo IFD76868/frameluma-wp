@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FrameLuma Studio
  * Description: הסטודיו של FrameLuma: חנויות, צוות, יתרת יחידות, עבודות ואישורים, שערי כניסה, לוח הפקות ולוח פניות. גרסת פיילוט: הכול בוורדפרס, הצוות משחרר גרסאות ידנית.
- * Version: 0.1.0
+ * Version: 0.2.0
  * Requires PHP: 7.4
  * Requires at least: 6.4
  * Author: IF Digital Pros
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FLS_VERSION', '0.1.0' );
+define( 'FLS_VERSION', '0.2.0' );
 define( 'FLS_DB_VERSION', '1' );
 define( 'FLS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FLS_URL', plugin_dir_url( __FILE__ ) );
@@ -38,6 +38,7 @@ require_once FLS_DIR . 'includes/auth.php';
 require_once FLS_DIR . 'includes/actions.php';
 require_once FLS_DIR . 'includes/content.php';
 require_once FLS_DIR . 'includes/forms.php';
+require_once FLS_DIR . 'includes/launch.php';
 require_once FLS_DIR . 'includes/woo.php';
 require_once FLS_DIR . 'includes/cron.php';
 require_once FLS_DIR . 'includes/admin.php';

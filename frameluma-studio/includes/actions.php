@@ -58,6 +58,9 @@ function fls_handle_post( $route ) {
 		call_user_func( 'fls_handle_' . $action );
 		return;
 	}
+	if ( fls_pilot_mode() && ! in_array( $action, fls_pilot_allowed_actions(), true ) ) {
+		fls_back( 'הסטודיו בוורדפרס כבוי. חנויות, יתרות והפקות מנוהלות במערכת: ' . fls_pilot_url() . '/pilot/admin', 'error' );
+	}
 	$uid = get_current_user_id();
 	try {
 		switch ( $action ) {

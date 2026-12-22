@@ -8,6 +8,11 @@
 add_action(
 	'fls_daily',
 	function () {
+		if ( fls_pilot_mode() ) {
+			// הסטודיו כבוי: אין תזכורות ללקוחות על עבודות בוורדפרס.
+			update_option( 'fls_last_cron', array( 'at' => FL_Clock::mysql(), 'result' => 'skipped: pilot mode' ), false );
+			return;
+		}
 		$out = FL_Works::run_reminders( 'fls_notify_reminder' );
 		update_option( 'fls_last_cron', array( 'at' => FL_Clock::mysql(), 'result' => $out ), false );
 	}

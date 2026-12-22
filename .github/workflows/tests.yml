@@ -1,0 +1,22 @@
+name: tests
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  wordpress:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, sqlite3, mbstring, zip
+      - name: PHP lint
+        run: find frameluma frameluma-studio -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+      - name: WordPress + WooCommerce + SQLite
+        run: tests/setup-wp.sh "$RUNNER_TEMP/wp"
+      - name: Launch mode smoke test
+        run: tests/launch-smoke.sh "$RUNNER_TEMP/wp"

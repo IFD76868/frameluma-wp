@@ -3,7 +3,7 @@
  * Title: עמוד · יצירת קשר
  * Slug: frameluma/page-contact
  * Categories: frameluma
- * Description: לעמוד /contact. להחליף את הפסקה בטופס, ולמלא פרטי קשר.
+ * Description: לעמוד /contact.
  */
 ?>
 <!-- wp:group {"tagName":"section","anchor":"contact","style":{"spacing":{"padding":{"top":"var:preset|spacing|60","bottom":"var:preset|spacing|60"}}},"layout":{"type":"constrained","contentSize":"1280px"}} -->
@@ -42,8 +42,8 @@
 <hr class="wp-block-separator has-text-color has-alpha-channel-opacity has-background" style="background-color:#3a3a3a;color:#3a3a3a"/>
 <!-- /wp:separator -->
 
-<!-- wp:paragraph {"className":"fl-placeholder"} -->
-<p class="fl-placeholder">[אימייל ליצירת קשר]<br>[טלפון או וואטסאפ]</p>
+<!-- wp:paragraph -->
+<p><a href="mailto:Irit@frameluma.com">Irit@frameluma.com</a><br><a href="tel:+972546442626">054-644-2626</a> · <a href="https://wa.me/972546442626">וואטסאפ</a></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:column --></div>
